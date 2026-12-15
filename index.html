@@ -1682,6 +1682,7 @@
             }
         }
     </style>
+    <script src="/analytics-v2.js"></script>
 </head>
 <body>
     
@@ -2541,7 +2542,7 @@
     <!-- ============================================
          COOKIE BANNER
          ============================================ -->
-    <div class="cookie-banner" id="cookieBanner">
+    <div class="cookie-banner" id="cookieBanner" hidden style="display:none">
         <div class="cookie-banner__content">
             <div class="cookie-banner__text">
                 <strong>Używamy plików cookies</strong><br>
@@ -2558,7 +2559,7 @@
     <!-- ============================================
          COOKIE MODAL
          ============================================ -->
-    <div class="cookie-modal" id="cookieModal">
+    <div class="cookie-modal" id="cookieModal" hidden style="display:none">
         <div class="cookie-modal__content">
             <div class="cookie-modal__header">
                 <h3>Ustawienia plików cookies</h3>
@@ -2706,137 +2707,7 @@
         /* ============================================
            COOKIE CONSENT MANAGEMENT
            ============================================ */
-        (function() {
-            const cookieBanner = document.getElementById('cookieBanner');
-            const cookieModal = document.getElementById('cookieModal');
-            const cookieAcceptAll = document.getElementById('cookieAcceptAll');
-            const cookieRejectOptional = document.getElementById('cookieRejectOptional');
-            const cookieSettings = document.getElementById('cookieSettings');
-            const cookieSavePreferences = document.getElementById('cookieSavePreferences');
-            const cookieModalClose = document.getElementById('cookieModalClose');
-            const toggleAnalytics = document.getElementById('toggleAnalytics');
-            const toggleMarketing = document.getElementById('toggleMarketing');
-            
-            // Check if user has already made a choice
-            const cookieConsent = localStorage.getItem('cookieConsent');
-            
-            if (!cookieConsent) {
-                // Show banner if no consent has been recorded
-                setTimeout(function() {
-                    cookieBanner.classList.add('is-visible');
-                }, 1000);
-            } else {
-                // Load saved preferences
-                const preferences = JSON.parse(cookieConsent);
-                applyPreferences(preferences);
-            }
-            
-            // Accept all cookies
-            cookieAcceptAll.addEventListener('click', function() {
-                const preferences = {
-                    necessary: true,
-                    analytics: true,
-                    marketing: true
-                };
-                savePreferences(preferences);
-                cookieBanner.classList.remove('is-visible');
-            });
-            
-            // Reject optional cookies (only necessary)
-            cookieRejectOptional.addEventListener('click', function() {
-                const preferences = {
-                    necessary: true,
-                    analytics: false,
-                    marketing: false
-                };
-                savePreferences(preferences);
-                cookieBanner.classList.remove('is-visible');
-            });
-            
-            // Open settings modal
-            cookieSettings.addEventListener('click', function() {
-                cookieBanner.classList.remove('is-visible');
-                cookieModal.classList.add('is-open');
-                loadModalPreferences();
-            });
-            
-            // Close modal
-            cookieModalClose.addEventListener('click', function() {
-                cookieModal.classList.remove('is-open');
-            });
-            
-            // Toggle analytics
-            toggleAnalytics.addEventListener('click', function() {
-                toggleAnalytics.classList.toggle('is-active');
-            });
-            
-            // Toggle marketing
-            toggleMarketing.addEventListener('click', function() {
-                toggleMarketing.classList.toggle('is-active');
-            });
-            
-            // Save preferences from modal
-            cookieSavePreferences.addEventListener('click', function() {
-                const preferences = {
-                    necessary: true,
-                    analytics: toggleAnalytics.classList.contains('is-active'),
-                    marketing: toggleMarketing.classList.contains('is-active')
-                };
-                savePreferences(preferences);
-                cookieModal.classList.remove('is-open');
-            });
-            
-            // Save preferences to localStorage
-            function savePreferences(preferences) {
-                localStorage.setItem('cookieConsent', JSON.stringify(preferences));
-                applyPreferences(preferences);
-            }
-            
-            // Apply cookie preferences
-            function applyPreferences(preferences) {
-                // TODO: Integrate with Google Analytics 4 / Google Tag Manager
-                if (preferences.analytics) {
-                    // Example: Load GA4 script
-                    // loadScript('https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX');
-                    console.log('Analytics cookies enabled');
-                } else {
-                    console.log('Analytics cookies disabled');
-                }
-                
-                if (preferences.marketing) {
-                    // Example: Load marketing scripts (Facebook Pixel, Google Ads)
-                    console.log('Marketing cookies enabled');
-                } else {
-                    console.log('Marketing cookies disabled');
-                }
-            }
-            
-            // Load current preferences into modal
-            function loadModalPreferences() {
-                const cookieConsent = localStorage.getItem('cookieConsent');
-                if (cookieConsent) {
-                    const preferences = JSON.parse(cookieConsent);
-                    if (preferences.analytics) {
-                        toggleAnalytics.classList.add('is-active');
-                    } else {
-                        toggleAnalytics.classList.remove('is-active');
-                    }
-                    if (preferences.marketing) {
-                        toggleMarketing.classList.add('is-active');
-                    } else {
-                        toggleMarketing.classList.remove('is-active');
-                    }
-                }
-            }
-            
-            // Helper function to load external scripts
-            function loadScript(src) {
-                const script = document.createElement('script');
-                script.src = src;
-                script.async = true;
-                document.head.appendChild(script);
-            }
-        })();
+        // Consent is handled consistently by analytics-v2.js on every page.
         
         /* ============================================
            SMOOTH SCROLL FOR ANCHOR LINKS
